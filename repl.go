@@ -7,36 +7,17 @@ import (
 	"strings"
 )
 
+type config struct {
+	commands map[string]cliCommand
+}
+
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(*config) error
 }
 
-var commands map[string]cliCommand
-
-func init() {
-	commands = map[string]cliCommand{
-		"exit": {
-			name:        "exit",
-			description: "Exit the Pokedex",
-			callback:    commandExit,
-		},
-		"help": {
-			name:        "help",
-			description: "Displays a help message",
-			callback:    commandHelp,
-		},
-	}
-}
-
-func cleanInput(text string) []string {
-	text = strings.ToLower(text)
-	words := strings.Fields(text)
-	return words
-}
-
-func startRepl() {
+func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
@@ -54,16 +35,22 @@ func startRepl() {
 
 		commandName := words[0]
 
-		command, exists := commands[commandName]
+		command, exists := cfg.commands[commandName]
 
 		if !exists {
 			fmt.Println("Unknown command")
 			continue
 		}
 
-		err := command.callback()
+		err := command.callback(cfg)
 		if err != nil {
 			fmt.Println("Error:", err)
 		}
 	}
+}
+
+func cleanInput(text string) []string {
+	text = strings.ToLower(text)
+	words := strings.Fields(text)
+	return words
 }
