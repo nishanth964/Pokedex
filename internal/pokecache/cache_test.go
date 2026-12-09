@@ -2,10 +2,11 @@ package pokecache
 
 import (
 	"testing"
+	"time"
 )
 
 func TestCacheAddGet(t *testing.T) {
-	cache := NewCache()
+	cache := NewCache(5 * time.Second)
 
 	cache.Add("pikachu", []byte("electric"))
 	cache.Add("bulbasaur", []byte("grass"))
@@ -34,7 +35,7 @@ func TestCacheAddGet(t *testing.T) {
 }
 
 func TestCacheGetMissingKey(t *testing.T) {
-	cache := NewCache()
+	cache := NewCache(5 * time.Second)
 
 	val, ok := cache.Get("charmander")
 
@@ -48,7 +49,7 @@ func TestCacheGetMissingKey(t *testing.T) {
 }
 
 func TestCacheReplace(t *testing.T) {
-	cache := NewCache()
+	cache := NewCache(5 * time.Second)
 
 	cache.Add("pikachu", []byte("electric"))
 	cache.Add("pikachu", []byte("new value"))
