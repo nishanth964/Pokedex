@@ -9,7 +9,9 @@ import (
 
 // Holds state shared across the REPL and command callbacks
 type config struct {
-	commands map[string]cliCommand
+	commands             map[string]cliCommand
+	nextLocationsURL     *string
+	previousLocationsURL *string
 }
 
 // Represents a single CLI command and its handler function
