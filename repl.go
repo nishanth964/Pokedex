@@ -23,9 +23,9 @@ func startRepl(cfg *config) {
 	// Set up a scanner once to read lines from standard input (the terminal)
 	scanner := bufio.NewScanner(os.Stdin)
 
-	// Loop forever 
+	// Loop forever
 	for {
-		
+
 		fmt.Print("Pokedex > ")
 
 		// Wait for user input; return if EOF (e.g., Ctrl+D) or a read error occurs

@@ -14,7 +14,7 @@ func main() {
 		"exit": {
 			name:        "exit",
 			description: "Exit the Pokedex",
-			callback:    commandExit, 
+			callback:    commandExit,
 		},
 	}
 
