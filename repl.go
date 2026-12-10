@@ -12,6 +12,7 @@ type config struct {
 	commands             map[string]cliCommand
 	nextLocationsURL     *string
 	previousLocationsURL *string
+	pokedex              map[string]Pokemon
 }
 
 // Represents a single CLI command and its handler function
