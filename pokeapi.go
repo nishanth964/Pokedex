@@ -16,4 +16,12 @@ type locationAreasResp struct {
 	} `json:"results"`
 }
 
+type locationPokemonResp struct {
+	PokemonEncounters []struct {
+		Pokemon struct {
+			Name string `json:"name"`
+		} `json:"pokemon"`
+	} `json:"pokemon_encounters"`
+}
+
 var pokeCache = pokecache.NewCache(5 * time.Minute)

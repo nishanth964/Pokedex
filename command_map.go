@@ -8,7 +8,7 @@ import (
 )
 
 // Fetches and prints the next page of 20 location areas.
-func commandMap(cfg *config) error {
+func commandMap(cfg *config, args ...string) error {
 	// Default to page 1 unless nextLocationsURL is already set.
 	url := "https://pokeapi.co/api/v2/location-area"
 	if cfg.nextLocationsURL != nil {
@@ -33,7 +33,7 @@ func commandMap(cfg *config) error {
 }
 
 // Fetches and prints the previous page of 20 location areas.
-func commandMapb(cfg *config) error {
+func commandMapb(cfg *config, args ...string) error {
 	// Guard against going back before the first page.
 	if cfg.previousLocationsURL == nil {
 		fmt.Println("you're on the first page")
@@ -99,4 +99,66 @@ func fetchLocationAreas(url string) (locationAreasResp, error) {
 	pokeCache.Add(url, data)
 
 	return areasResp, nil
+}
+
+func fetchLocationPokemon(area string) (locationPokemonResp, error) {
+	url := fmt.Sprintf("https://pokeapi.co/api/v2/location-area/%s", area)
+
+	// Check cache first.
+	if data, ok := pokeCache.Get(url); ok {
+		var result locationPokemonResp
+		if err := json.Unmarshal(data, &result); err != nil {
+			return locationPokemonResp{}, err
+		}
+		return result, nil
+	}
+
+	// Make API request on cache miss.
+	res, err := http.Get(url)
+	if err != nil {
+		return locationPokemonResp{}, err
+	}
+	defer res.Body.Close()
+
+	if res.StatusCode > 299 {
+		return locationPokemonResp{}, fmt.Errorf("bad status code: %d", res.StatusCode)
+	}
+
+	data, err := io.ReadAll(res.Body)
+	if err != nil {
+		return locationPokemonResp{}, err
+	}
+
+	var result locationPokemonResp
+	if err := json.Unmarshal(data, &result); err != nil {
+		return locationPokemonResp{}, err
+	}
+
+	// Cache the successful response.
+	pokeCache.Add(url, data)
+
+	return result, nil
+}
+
+func commandExplore(cfg *config, args ...string) error {
+	if len(args) != 1 {
+		return fmt.Errorf("usage: explore <location-area>")
+	}
+
+	area := args[0]
+
+	fmt.Printf("Exploring %s...\n", area)
+
+	pokemonResp, err := fetchLocationPokemon(area)
+	if err != nil {
+		return err
+	}
+
+	fmt.Println("Found Pokemon:")
+
+	for _, encounter := range pokemonResp.PokemonEncounters {
+		fmt.Printf(" - %s\n", encounter.Pokemon.Name)
+	}
+
+	return nil
 }

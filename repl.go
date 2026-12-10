@@ -18,7 +18,7 @@ type config struct {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, ...string) error
 }
 
 func startRepl(cfg *config) {
@@ -56,7 +56,7 @@ func startRepl(cfg *config) {
 		}
 
 		// Run the matched command callback and print any error it returns
-		err := command.callback(cfg)
+		err := command.callback(cfg, words[1:]...)
 		if err != nil {
 			fmt.Println("Error:", err)
 		}

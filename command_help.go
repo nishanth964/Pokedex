@@ -5,7 +5,7 @@ import (
 )
 
 // Prints available CLI commands using the commands stored in cfg
-func commandHelp(cfg *config) error {
+func commandHelp(cfg *config, args ...string) error {
 	fmt.Println()
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")

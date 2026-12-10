@@ -6,7 +6,7 @@ import (
 )
 
 // Exits the Pokedex CLI cleanly
-func commandExit(cfg *config) error {
+func commandExit(cfg *config, args ...string) error {
 	// Print a leading blank line for spacing
 	fmt.Println()
 	// Print the goodbye message followed by two newlines
