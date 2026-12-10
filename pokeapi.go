@@ -1,5 +1,10 @@
 package main
 
+import (
+	"github.com/nishanth964/Pokedex/internal/pokecache"
+	"time"
+)
+
 // JSON response structure for the PokeAPI /location-area endpoint
 type locationAreasResp struct {
 	Count    int     `json:"count"`
@@ -10,3 +15,5 @@ type locationAreasResp struct {
 		URL  string `json:"url"`
 	} `json:"results"`
 }
+
+var pokeCache = pokecache.NewCache(5 * time.Minute)
