@@ -41,6 +41,9 @@ cd Pokedex
 go run .
 ```
 
+## Codebase Architecture
+[![Architecture diagram of nishanth964/pokedex](https://gitdiagram.com/nishanth964/pokedex/diagram.png)](https://gitdiagram.com/nishanth964/pokedex?utm_source=readme&utm_medium=picture)
+
 ## Technologies Used
 
 - **Go** – Application logic and CLI implementation.
